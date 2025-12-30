@@ -1,0 +1,49 @@
+[
+  {
+    "id": "p1",
+    "name": "Fitness Challenge Tracker - Full Stack MERN Application",
+    "shortDesc": "Complete fitness tracking platform with user management, workout challenges, and admin dashboard built using MERN stack.",
+    "fullDesc": "A comprehensive full-stack fitness tracking web application built with the MERN (MongoDB, Express.js, React, Node.js) stack and deployed on Vercel. The platform features user authentication, personalized workout challenges based on fitness levels (Beginner, Intermediate, Master), real-time progress tracking, and a powerful admin dashboard for user and workout management. The application includes serverless API architecture, responsive design, and modern React hooks for state management. Users can register, select their fitness level, complete daily challenges, track streaks, and view community progress, while administrators can assign custom workouts and monitor user engagement.",
+    "status": "Completed",
+    "technologies": ["React", "Node.js", "Express.js", "MongoDB", "Vercel", "JWT", "Mongoose", "Axios", "React Router"],
+    "repo": "https://github.com/AMARNATH002/FITNESSS_CHALLENGE_TRACKER",
+    "demo": "https://fitnesss-challenge-tracker.vercel.app/",
+    "features": [
+      "Role-based access control (User/Admin)",
+      "Personalized fitness level selection (Beginner/Intermediate/Master)",
+      "Daily workout challenges with progress tracking",
+      "Streak counting and goal management",
+      "Admin dashboard for user and workout management",
+      "Real-time workout assignment by administrators",
+      "Community blog showing all users' progress",
+      
+      "Session management and protected routes",
+      "Workout video integration and tutorials",
+      "Progress analytics and statistics"
+      
+    ]
+  },
+  {
+    "id": "p2",
+    "name": "Restaurant Food Ordering Website - Full Stack MERN Application",
+    "shortDesc": "Complete food delivery platform with user authentication, shopping cart, and order management built using MERN stack.",
+    "fullDesc": "A comprehensive full-stack restaurant food ordering web application built with the MERN (MongoDB, Express.js, React, Node.js) stack. The platform features secure user authentication with JWT tokens, interactive menu browsing with search and category filters, real-time shopping cart functionality, and complete order management system. The application includes responsive design with Material-UI components, form validation, local storage for cart persistence, and MongoDB Atlas cloud database integration. Users can register, browse the menu, add items to cart, place orders with delivery details, track order history, and cancel pending orders, while the system provides secure API endpoints and proper error handling.",
+    "status": "Completed",
+    "technologies": ["React", "Node.js", "Express.js", "MongoDB", "Material-UI", "JWT", "Mongoose", "Axios", "React Router", "Vite", "bcrypt"],
+    "repo": "https://github.com/your-username/restaurant-food-ordering",
+    "demo": "https://tomatofoodapp.vercel.app/",
+    "features": [
+      "Responsive menu browsing with search and category filtering",
+      "Interactive shopping cart with quantity management and local storage",
+      "Order history tracking with status updates (pending, confirmed, preparing, delivered)",
+      "Order cancellation functionality for pending and confirmed orders",
+      
+      "Modal-based login and registration system",    
+      
+      "RESTful API with proper error handling and CORS support",
+      "Session management with localStorage persistence",
+      "Responsive design with modern UI/UX using Material-UI",    
+      "Cross-browser compatibility and mobile responsive design"
+    ]
+  }
+]

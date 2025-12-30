@@ -1,0 +1,915 @@
+/* Light and dark theme variables and simple overrides. */
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --nav-text: #ffffff;
+  
+  /* Background image variable - will be set via JavaScript */
+  --bg-image: linear-gradient(135deg, 
+    rgba(45, 85, 48, 0.9) 0%, 
+    rgba(26, 61, 31, 0.95) 25%, 
+    rgba(15, 41, 18, 1) 50%, 
+    rgba(26, 61, 31, 0.95) 75%, 
+    rgba(45, 85, 48, 0.9) 100%
+  );
+
+  /* Change this value to your desired navbar color (light theme) */
+  --navbar-bg: #9a0ffd; /* example: blue */
+}
+[data-theme="dark"] {
+  --bg: #000000;
+  --text: #e6f7e6;
+  --nav-text: #ffffff;
+
+  --navbar-bg: #28a745; /* example: green for dark mode */
+}
+
+/* Add overlay for better text readability across all pages */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: -1;
+  pointer-events: none;
+}
+nav,
+header,
+.navbar,
+.header {
+  background-color: var(--navbar-bg) !important;
+  color: var(--nav-text) !important;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+nav a,
+header a,
+.navbar a {
+  color: var(--nav-text) !important;
+  text-decoration: none;
+}
+/* Gradient button for navbar, matching .hero */
+.navbar-btn {
+  background: linear-gradient(135deg, #667eea 0%, #760edd 100%);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  margin: 0 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.navbar-btn:hover {
+  opacity: 0.85;
+}
+.app {
+  min-height: 100vh;
+  transition: background-color 220ms ease, color 220ms ease;
+  --bg: rgba(255, 255, 255, 0.95);
+  --text: #111827;
+  --nav-bg: rgba(0, 0, 0, 0.8); /* semi-transparent dark nav */
+  --nav-text: #ffffff;
+  background: transparent; /* Let body background show through */
+  color: var(--text);
+  position: relative;
+}
+
+/* Page wrapper with glass effect for all pages */
+.page-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Ensure header elements sit in a single row and don't create large gaps */
+.header {
+  /* keep existing flex layout but make it robust */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+/* Reset default heading margins that cause unexpected vertical gaps */
+.header h1,
+.header h2,
+.header .name {
+  margin: 0;
+  line-height: 1.05;
+}
+
+/* Slightly smaller profile image to avoid pushing content down */
+.header .profile-img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Make the top navbar/menu compact and inline */
+.navbar,
+nav,
+.menu {
+  padding: 0.3rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Make menu buttons compact and consistent */
+.menu a button,
+.menu button {
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.12);
+  color: var(--nav-text);
+  font-size: 0.95rem;
+}
+
+/* Ensure main content has a top gap so header/nav do not overlap it */
+.content,
+.page-wrapper .content {
+  margin-top: 0.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Table layout improvements so table content doesn't overflow */
+table {
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+}
+
+/* Mobile tweaks: stack header items when narrow and keep centered */
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .page-wrapper {
+    padding: 1rem;
+  }
+  .menu {
+    gap: 0.4rem;
+  }
+  .header .profile-img {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.app.light .theme-toggle {
+  background: rgba(255,255,255,0.9);
+  color: #111827;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.app.dark {
+  --bg: rgba(0, 0, 0, 0.7);
+  --text: #ffffff;
+  --nav-bg: rgba(0, 0, 0, 0.9); /* darker nav for dark mode */
+  --nav-text: #ffffff;
+  background: transparent;
+  color: var(--text);
+}
+.app.dark .theme-toggle {
+  background: rgba(255,255,255,0.06);
+  color: var(--nav-text);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
+.theme-toggle {
+  position: fixed;
+  right: 14px;
+  top: 14px;
+  z-index: 1200;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  background: rgba(255,255,255,0.12);
+  color: var(--nav-text);
+  backdrop-filter: blur(6px);
+  transition: background 180ms ease, color 180ms ease;
+}
+.theme-toggle:focus {
+  outline: 2px solid rgba(0,0,0,0.12);
+  outline-offset: 2px;
+}
+
+/* Simple layout helpers */
+.header {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.header .profile-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.menu {
+  padding: 0.5rem 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.menu a button {
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.12);
+  color: var(--nav-text);
+}
+.content, .skill-container {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  margin: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.skill-container {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.skill-card {
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(248, 249, 250, 0.95);
+  min-width: 140px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #333333;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+table th, table td {
+  padding: 8px;
+  border: 1px solid rgba(0,0,0,0.12);
+  text-align: left;
+}
+.popup, .overlay {
+  display: none;
+}
+
+/* HERO / TOP BANNER (transparent with backdrop blur) */
+.hero {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  backdrop-filter: blur(5px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.hero h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.hero p {
+  margin: 0.6rem 0 0;
+  opacity: 0.92;
+}
+
+/* BLACK CENTER BAND with site title (like your screenshot) */
+.hero-band {
+  width: 100%;
+  background: #000000; /* solid black band */
+  color: #fff;
+  padding: 0.9rem 1rem;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* NAVBAR: semi-transparent with backdrop blur */
+.navbar,
+nav.site-nav {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333333;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  z-index: 50;
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+/* Menu links: dark text, subtle hover, active bold with underline accent */
+.navbar .menu a,
+nav.site-nav .menu a {
+  color: #333333 !important;
+  text-decoration: none;
+}
+.menu a button,
+.menu button {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* active / current link style */
+.menu a.active button,
+.menu button.active {
+  font-weight: 700;
+  position: relative;
+}
+.menu a.active button::after,
+.menu button.active::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -10px;
+  height: 3px;
+  background: #ff6550; /* small accent underline color — adjust as needed */
+  border-radius: 2px;
+}
+
+/* Hover state */
+.menu a:hover button,
+.menu button:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+/* Make sure hero, hero-band and navbar stack correctly on small screens */
+@media (max-width: 720px) {
+  .hero {
+    padding: 2rem 0.8rem;
+  }
+  .hero h1 {
+    font-size: 1.4rem;
+  }
+  .hero-band {
+    font-size: 1.1rem;
+    padding: 0.7rem 0.8rem;
+  }
+  .menu {
+    gap: 0.35rem;
+  }
+}
+
+/* Respect theme variables for light/dark where appropriate */
+.app.dark .navbar,
+[data-theme="dark"] .navbar {
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--nav-text);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(15px);
+}
+.app.dark .menu a button,
+[data-theme="dark"] .menu a button {
+  color: var(--nav-text) !important;
+}
+
+/* Dark theme content styling */
+.app.dark .content,
+.app.dark .skill-container {
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app.dark .skill-card {
+  background: rgba(40, 40, 40, 0.9);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dark theme page wrapper */
+.app.dark .page-wrapper {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* ========================================
+   PROJECTS TABLE STYLING
+   ======================================== */
+
+.projects-table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.projects-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.projects-table thead {
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+}
+
+.projects-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.projects-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  vertical-align: middle;
+}
+
+.project-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.project-row:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.project-number {
+  font-weight: 600;
+  color: #333;
+  position: relative;
+  padding-left: 2rem !important;
+}
+
+.expand-icon {
+  position: absolute;
+  left: 0.5rem;
+  color: #666;
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.project-name {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 1rem;
+}
+
+.project-technologies {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.project-status {
+  text-align: center;
+}
+
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.project-actions {
+  text-align: center;
+}
+
+.view-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #007bff;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  margin: 0 0.25rem;
+}
+
+.view-btn:hover {
+  background: #0056b3;
+}
+
+.view-btn.demo-btn {
+  background: #28a745;
+}
+
+.view-btn.demo-btn:hover {
+  background: #1e7e34;
+}
+
+.view-btn.disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.expanded-row {
+  background: rgba(248, 249, 250, 0.95);
+}
+
+.project-details {
+  padding: 1.5rem;
+  border-top: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.detail-section {
+  margin-bottom: 1.5rem;
+}
+
+.detail-section h4 {
+  margin: 0 0 0.75rem 0;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 0.25rem;
+  display: inline-block;
+}
+
+.detail-section p {
+  margin: 0;
+  line-height: 1.6;
+  color: #555;
+}
+
+.features-list {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #555;
+}
+
+.features-list li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tech-badge {
+  padding: 0.25rem 0.75rem;
+  background: #e9ecef;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: #495057;
+  font-weight: 500;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.link-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.link-btn.repo-btn {
+  background: #555;
+  color: rgb(255, 255, 255);
+}
+
+.link-btn.repo-btn:hover {
+  background: #0cd1dc;
+  transform: translateY(-2px);
+}
+
+.link-btn.demo-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.link-btn.demo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Dark theme support for projects table */
+.app.dark .projects-table {
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+}
+
+.app.dark .projects-table th {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.app.dark .projects-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app.dark .project-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app.dark .project-name {
+  color: #ffffff;
+}
+
+.app.dark .project-technologies {
+  color: #cccccc;
+}
+
+.app.dark .expanded-row {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app.dark .detail-section h4 {
+  color: #ffffff;
+}
+
+.app.dark .detail-section p,
+.app.dark .features-list {
+  color: #cccccc;
+}
+
+.app.dark .tech-badge {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .projects-table th,
+  .projects-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.85rem;
+  }
+  
+  .project-number {
+    padding-left: 1.5rem !important;
+  }
+  
+  .expand-icon {
+    left: 0.25rem;
+  }
+  
+  .project-links {
+    flex-direction: column;
+  }
+  
+  .link-btn {
+    justify-content: center;
+  }
+}
+
+/* Action buttons styling */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.view-btn.repo-btn {
+  background: #2874ca;
+  color: white;
+}
+
+.view-btn.repo-btn:hover {
+  background: #106bac;
+}
+
+/* ========================================
+   SIMPLE CONTACT ME PAGE STYLING
+   ======================================== */
+
+.simple-contact {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+.contact-info {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.contact-item {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(248, 249, 250, 0.8);
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+.contact-item strong {
+  color: #333;
+  margin-right: 1rem;
+}
+
+.contact-item a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   SIMPLE CERTIFICATES PAGE STYLING
+   ======================================== */
+
+.simple-certificates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.simple-cert-card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.simple-cert-card:hover {
+  transform: translateY(-5px);
+}
+
+.simple-cert-card h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.simple-view-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.simple-view-btn:hover {
+  background: #0056b3;
+}
+
+/* Simple Certificate Modal */
+.simple-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+}
+
+.simple-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  max-width: 95vw;
+  max-height: 95vh;
+  z-index: 1001;
+  overflow: auto;
+}
+
+.simple-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.simple-modal-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.simple-close {
+  background: #dc3545;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.simple-close:hover {
+  background: #c82333;
+}
+
+.simple-cert-image {
+  width: 100%;
+  height: auto;
+  max-width: 800px;
+  border-radius: 5px;
+}
+
+/* Dark theme support for simple pages */
+.app.dark .contact-info,
+.app.dark .simple-cert-card,
+.app.dark .simple-modal {
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+}
+
+.app.dark .contact-item {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app.dark .contact-item strong,
+.app.dark .simple-cert-card h3,
+.app.dark .simple-modal-header h3 {
+  color: #ffffff;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .simple-contact {
+    margin: 1rem;
+    padding: 1rem;
+  }
+  
+  .contact-info {
+    padding: 1rem;
+  }
+  
+  .simple-certificates {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1rem;
+  }
+  
+  .simple-modal {
+    padding: 0.5rem;
+    max-width: 98vw;
+    max-height: 98vh;
+  }
+}
